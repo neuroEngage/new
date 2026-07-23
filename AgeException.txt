@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+class AgeException extends Exception{
+	public AgeException(String message) {
+		super(message);
+	}
+}
+
+class InvalidAge {
+	void checkAge(int age) throws AgeException{
+		if (age<18) {
+			throw new AgeException("Invalid Age to Vote");
+		}
+		else {
+			System.out.println("Can Vote");
+		}
+	}
+}
+
+public class Demo {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the age: ");
+		int age=sc.nextInt();
+		InvalidAge a=new InvalidAge();
+		try {
+			a.checkAge(age);
+		}
+		catch(AgeException e) {
+			System.out.println("Exception: "+e.getMessage());
+		}
+		finally {
+			System.out.println("Execution Completed");
+		}	
+        sc.close();
+
+		}
+
+	}
